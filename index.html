@@ -3,8 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>ResiStay - Phần mềm Quản lý Khách sạn</title>
+
+    <!-- Script inline chống chớp trắng Dark Mode (Bắt buộc theo yêu cầu) -->
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const isDark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", isDark);
+      })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,15 +22,15 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Output CSS -->
     <link rel="stylesheet" href="./dist/output.css" />
   </head>
 
   <body
     class="bg-surface font-body text-ink antialiased dark:bg-surface-dark dark:text-ink-invert"
   >
-    <!-- Accessibility Link -->
+    <!-- Sentinel quan sát cuộn trang cho Header -->
+    <div id="nav-sentinel" class="h-0 w-full" aria-hidden="true"></div>
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-brand-600 focus:p-4 focus:text-white"
@@ -28,11 +38,9 @@
       Bỏ qua đến nội dung chính
     </a>
 
-    <!-- ================================================================= -->
-    <!-- HEADER / NAVBAR                                                   -->
-    <!-- ================================================================= -->
+    <!-- HEADER / NAVBAR -->
     <header
-      class="w-full border-b border-line bg-surface dark:border-line-invert dark:bg-surface-dark"
+      class="sticky top-0 z-40 w-full border-b border-line bg-surface/95 backdrop-blur transition-all dark:border-line-invert dark:bg-surface-dark/95"
     >
       <nav
         class="section-container flex h-20 lg:h-[85px] items-center justify-between py-4 lg:py-[24px]"
@@ -56,82 +64,110 @@
               <path d="M20 9L9 18H12V29H28V18H31L20 9Z" fill="#F47D24" />
               <path d="M16 22H24V29H16V22Z" fill="#FFFFFF" />
             </svg>
-
             <span
-              class="font-display text-[24px] font-semibold leading-[150%] tracking-tight text-ink dark:text-ink-invert"
+              class="font-display text-[24px] font-semibold tracking-tight text-ink dark:text-ink-invert"
+              >ResiStay</span
             >
-              ResiStay
-            </span>
           </a>
 
-          <!-- Menu Links (Ẩn mobile, hiện từ lg) -->
+          <!-- Menu Links (Desktop) -->
           <ul class="hidden items-center gap-[32px] lg:flex">
             <li>
               <a
-                href="#hero"
-                class="font-body text-[16px] font-medium leading-[150%] tracking-tight text-brand-600 dark:text-brand-100 transition-colors"
+                href="index.html"
+                class="font-body text-[16px] font-medium text-brand-600 dark:text-brand-100"
+                >Trang chủ</a
               >
-                Trang chủ
-              </a>
             </li>
-
             <li>
               <a
                 href="#features"
-                class="font-body text-[16px] font-medium leading-[150%] tracking-tight text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                class="font-body text-[16px] font-medium text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                >Tính năng</a
               >
-                Tính năng
-              </a>
             </li>
-
             <li>
               <a
                 href="pricing.html"
-                class="font-body text-[16px] font-medium leading-[150%] tracking-tight text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                class="font-body text-[16px] font-medium text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                >Bảng giá</a
               >
-                Bảng giá
-              </a>
             </li>
-
             <li>
               <a
                 href="#testimonials"
-                class="font-body text-[16px] font-medium leading-[150%] tracking-tight text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                class="font-body text-[16px] font-medium text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                >Đánh giá</a
               >
-                Đánh giá
-              </a>
             </li>
-
             <li>
               <a
                 href="contact.html"
-                class="font-body text-[16px] font-medium leading-[150%] tracking-tight text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                class="font-body text-[16px] font-medium text-muted hover:text-brand-600 dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+                >Liên hệ</a
               >
-                Liên hệ
-              </a>
             </li>
           </ul>
         </div>
 
         <div class="flex items-center gap-3 sm:gap-[16px]">
-          <a
-            href="contact.html"
-            class="hidden sm:inline-flex font-body text-[14px] font-medium leading-[150%] tracking-tight text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
-          >
-            Đăng nhập
-          </a>
-
-          <a
-            href="contact.html"
-            class="btn-primary px-[12px] py-[8px] text-[14px] leading-[150%] tracking-tight"
-          >
-            Dùng thử miễn phí
-          </a>
-
-          <!-- Nút Hamburger Mobile -->
+          <!-- Công tắc Dark Mode -->
           <button
+            id="theme-toggle"
             type="button"
-            class="inline-flex items-center justify-center rounded-card p-2 text-muted hover:bg-surface-subtle hover:text-ink focus:outline-none lg:hidden dark:text-muted-invert dark:hover:bg-surface-dark-alt"
+            role="switch"
+            aria-checked="false"
+            aria-label="Chuyển chế độ sáng tối"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-card border border-line bg-surface text-muted hover:text-ink dark:border-line-invert dark:bg-surface-dark-alt dark:text-muted-invert dark:hover:text-ink-invert cursor-pointer"
+          >
+            <svg
+              class="hidden h-5 w-5 dark:block"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+            <svg
+              class="block h-5 w-5 dark:hidden"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+              />
+            </svg>
+          </button>
+
+          <a
+            href="contact.html"
+            class="hidden sm:inline-flex font-body text-[14px] font-medium text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert transition-colors"
+            >Đăng nhập</a
+          >
+          <a
+            href="contact.html"
+            class="btn-primary px-[12px] py-[8px] text-[14px]"
+            >Dùng thử miễn phí</a
+          >
+
+          <!-- Hamburger Button Mobile -->
+          <button
+            id="nav-toggle"
+            type="button"
+            class="inline-flex items-center justify-center rounded-card p-2 text-muted hover:bg-surface-subtle focus:outline-none lg:hidden dark:text-muted-invert dark:hover:bg-surface-dark-alt cursor-pointer"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
             aria-label="Mở menu điều hướng"
           >
             <svg
@@ -139,6 +175,7 @@
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -150,12 +187,54 @@
           </button>
         </div>
       </nav>
+
+      <!-- Drawer Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden border-b border-line bg-surface px-4 py-6 lg:hidden dark:border-line-invert dark:bg-surface-dark"
+      >
+        <ul class="flex flex-col gap-4 font-body text-base font-medium">
+          <li>
+            <a
+              href="index.html"
+              class="block py-1 text-brand-600 dark:text-brand-100"
+              >Trang chủ</a
+            >
+          </li>
+          <li>
+            <a
+              href="#features"
+              class="block py-1 text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert"
+              >Tính năng</a
+            >
+          </li>
+          <li>
+            <a
+              href="pricing.html"
+              class="block py-1 text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert"
+              >Bảng giá</a
+            >
+          </li>
+          <li>
+            <a
+              href="#testimonials"
+              class="block py-1 text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert"
+              >Đánh giá</a
+            >
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              class="block py-1 text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert"
+              >Liên hệ</a
+            >
+          </li>
+        </ul>
+      </div>
     </header>
 
     <main id="main-content">
-      <!-- ================================================================= -->
-      <!-- HERO SECTION                                                      -->
-      <!-- ================================================================= -->
+      <!-- HERO SECTION -->
       <section
         id="hero"
         class="w-full bg-surface py-[64px] dark:bg-surface-dark"
@@ -165,20 +244,16 @@
           class="section-container flex flex-col lg:flex-row lg:h-[416px] items-center justify-between gap-10 lg:gap-[96px]"
         >
           <div
-            class="flex w-full lg:w-[736px] flex-col items-start gap-8 lg:gap-[40px]"
+            class="reveal-item flex w-full lg:w-[736px] flex-col items-start gap-8 lg:gap-[40px]"
           >
-            <div
-              class="flex w-full lg:w-[736px] flex-col items-start gap-4 lg:gap-[24px]"
-            >
+            <div class="flex w-full flex-col items-start gap-4 lg:gap-[24px]">
               <h1
                 id="hero-title"
                 class="font-display text-3xl sm:text-4xl lg:text-[52px] font-extrabold leading-tight lg:leading-[56px] -tracking-[0.03em] text-ink dark:text-ink-invert"
               >
-                Giải pháp quản lý
-                <br />
+                Giải pháp quản lý <br />
                 khách sạn toàn diện.
               </h1>
-
               <p
                 class="font-body text-base sm:text-lg lg:text-[18px] leading-[150%] text-muted dark:text-muted-invert"
               >
@@ -186,27 +261,24 @@
                 OTA và nâng tầm trải nghiệm của khách lưu trú.
               </p>
             </div>
-
             <div
               class="flex flex-wrap items-center gap-[16px] w-full sm:w-auto"
             >
               <a
                 href="contact.html"
-                class="btn-primary w-full sm:w-auto h-[48px] px-[20px] py-[12px] text-[16px] leading-[150%] whitespace-nowrap"
+                class="btn-primary w-full sm:w-auto h-[48px] px-[20px] py-[12px] text-[16px]"
+                >Bắt đầu dùng thử</a
               >
-                Bắt đầu dùng thử
-              </a>
-
               <a
                 href="#features"
-                class="btn-outline w-full sm:w-auto h-[48px] px-[20px] py-[12px] text-[16px] leading-[150%] whitespace-nowrap"
+                class="btn-outline w-full sm:w-auto h-[48px] px-[20px] py-[12px] text-[16px]"
+                >Xem tính năng</a
               >
-                Xem tính năng
-              </a>
             </div>
           </div>
-
-          <figure class="flex items-center justify-center w-full lg:w-auto">
+          <figure
+            class="reveal-item flex items-center justify-center w-full lg:w-auto"
+          >
             <img
               src="./assets/img/hero-hotel.png"
               alt="Giao diện phần mềm quản lý khách sạn ResiStay"
@@ -216,9 +288,7 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 1: CUSTOMER LOGOS (#brands)                              -->
-      <!-- ================================================================= -->
+      <!-- LOGO ĐỐI TÁC -->
       <section
         id="brands"
         class="w-full bg-surface pb-[96px] dark:bg-surface-dark"
@@ -228,62 +298,30 @@
           <h2 id="brands-title" class="sr-only">
             Đối tác kênh bán & khách sạn liên kết
           </h2>
-
           <ul
-            class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:h-[55px] items-center justify-between gap-6 lg:gap-0 text-muted dark:text-muted-invert"
+            class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:h-[55px] items-center justify-between gap-6 text-muted dark:text-muted-invert"
           >
-            <!-- 1. Booking.com -->
-            <li
-              class="flex shrink-0 items-center justify-center h-[41.76px] lg:w-[128px] hover:text-ink dark:hover:text-ink-invert transition-colors"
-            >
-              <span
-                class="font-display text-[22px] font-extrabold tracking-tight"
+            <li class="flex items-center justify-center">
+              <span class="font-display text-[22px] font-extrabold"
                 >Booking.com</span
               >
             </li>
-
-            <!-- 2. Agoda -->
-            <li
-              class="flex shrink-0 items-center justify-center h-[32.81px] lg:w-[150px] hover:text-ink dark:hover:text-ink-invert transition-colors"
-            >
-              <span class="font-display text-[24px] font-bold tracking-tight"
-                >agoda</span
-              >
+            <li class="flex items-center justify-center">
+              <span class="font-display text-[24px] font-bold">agoda</span>
             </li>
-
-            <!-- 3. Traveloka -->
-            <li
-              class="flex shrink-0 items-center justify-center h-[39.99px] lg:w-[128px] hover:text-ink dark:hover:text-ink-invert transition-colors"
-            >
-              <span class="font-display text-[22px] font-bold tracking-tight"
-                >traveloka</span
-              >
+            <li class="flex items-center justify-center">
+              <span class="font-display text-[22px] font-bold">traveloka</span>
             </li>
-
-            <!-- 4. Airbnb -->
-            <li
-              class="flex shrink-0 items-center justify-center h-[37.23px] lg:w-[136px] hover:text-ink dark:hover:text-ink-invert transition-colors"
-            >
-              <span class="font-display text-[23px] font-bold tracking-tight"
-                >airbnb</span
-              >
+            <li class="flex items-center justify-center">
+              <span class="font-display text-[23px] font-bold">airbnb</span>
             </li>
-
-            <!-- 5. TripAdvisor -->
-            <li
-              class="flex shrink-0 items-center justify-center h-[55px] lg:w-[110px] hover:text-ink dark:hover:text-ink-invert transition-colors"
-            >
-              <span class="font-display text-[21px] font-bold tracking-tight"
+            <li class="flex items-center justify-center">
+              <span class="font-display text-[21px] font-bold"
                 >Tripadvisor</span
               >
             </li>
-
-            <!-- 6. Marriott -->
-            <li
-              class="flex shrink-0 items-center justify-center h-[27.58px] lg:w-[132px] hover:text-ink dark:hover:text-ink-invert transition-colors"
-            >
-              <span
-                class="font-display text-[21px] font-extrabold tracking-wider"
+            <li class="flex items-center justify-center">
+              <span class="font-display text-[21px] font-extrabold"
                 >MARRIOTT</span
               >
             </li>
@@ -291,9 +329,7 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 2: FEATURES (#features)                                  -->
-      <!-- ================================================================= -->
+      <!-- TÍNH NĂNG -->
       <section
         id="features"
         class="w-full bg-surface-subtle py-[96px] dark:bg-surface-subtle-dark"
@@ -302,516 +338,53 @@
         <div
           class="section-container flex flex-col items-center gap-16 lg:gap-[80px]"
         >
-          <!-- HÀNG 1: Text trái - Ảnh phải -->
+          <!-- Hàng 1 -->
           <div
-            class="flex w-full flex-col lg:flex-row lg:h-[455px] items-center justify-between gap-10 lg:gap-[64px]"
+            class="reveal-item flex w-full flex-col lg:flex-row items-center justify-between gap-10 lg:gap-[64px]"
           >
-            <!-- Cột trái -->
-            <div
-              class="flex w-full lg:w-[608px] flex-col items-start gap-6 lg:gap-[32px] lg:h-[404px]"
-            >
-              <div
-                class="flex w-full lg:w-[608px] flex-col items-start gap-[16px]"
+            <div class="flex w-full lg:w-[608px] flex-col items-start gap-6">
+              <h2
+                id="features-title"
+                class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold leading-[125%] text-ink dark:text-ink-invert"
               >
-                <h2
-                  id="features-title"
-                  class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold leading-[125%] tracking-[-0.01em] text-ink dark:text-ink-invert"
-                >
-                  Tích hợp mượt mà công cụ bạn đang dùng
-                </h2>
-                <p
-                  class="font-body text-base sm:text-lg lg:text-[20px] font-normal leading-[150%] text-muted dark:text-muted-invert lg:h-[90px]"
-                >
-                  Mang lại trải nghiệm phục vụ nhanh chóng và chính xác mà không
-                  gặp rào cản kỹ thuật phức tạp. Tối ưu quy trình vận hành và
-                  cập nhật phòng tức thì.
-                </p>
-              </div>
-
-              <div class="flex w-full lg:w-[608px] flex-col items-start">
-                <div
-                  class="h-[1px] w-full lg:w-[608px] bg-line dark:bg-line-invert"
-                ></div>
-
-                <div
-                  class="flex w-full lg:w-[608px] flex-col items-start gap-[24px]"
-                >
-                  <ul
-                    class="flex w-full lg:w-[608px] flex-col items-start gap-[16px] pt-[24px] lg:pt-[32px]"
-                  >
-                    <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                      <svg
-                        class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                      <span
-                        class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                      >
-                        Đồng bộ OTA 2 chiều (Agoda, Booking, Traveloka)
-                      </span>
-                    </li>
-
-                    <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                      <svg
-                        class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                      <span
-                        class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                      >
-                        Quy trình check-in siêu tốc chỉ 30 giây
-                      </span>
-                    </li>
-
-                    <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                      <svg
-                        class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                      <span
-                        class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                      >
-                        Quản lý sơ đồ phòng & trạng thái dọn dẹp
-                      </span>
-                    </li>
-                  </ul>
-
-                  <p
-                    class="font-body text-sm sm:text-base lg:text-[20px] font-normal leading-[150%] text-muted dark:text-muted-invert mt-4"
-                  >
-                    Kiểm soát toàn diện mọi hoạt động lễ tân, buồng phòng và
-                    thanh toán trên một màn hình duy nhất.
-                  </p>
-                </div>
-              </div>
+                Tích hợp mượt mà công cụ bạn đang dùng
+              </h2>
+              <p
+                class="font-body text-base sm:text-lg lg:text-[20px] text-muted dark:text-muted-invert"
+              >
+                Mang lại trải nghiệm phục vụ nhanh chóng và chính xác mà không
+                gặp rào cản kỹ thuật phức tạp.
+              </p>
+              <div class="h-[1px] w-full bg-line dark:bg-line-invert"></div>
+              <ul class="flex flex-col gap-4">
+                <li class="flex items-center gap-2 font-medium">
+                  ✓ Đồng bộ OTA 2 chiều (Agoda, Booking, Traveloka)
+                </li>
+                <li class="flex items-center gap-2 font-medium">
+                  ✓ Quy trình check-in siêu tốc chỉ 30 giây
+                </li>
+                <li class="flex items-center gap-2 font-medium">
+                  ✓ Quản lý sơ đồ phòng & trạng thái dọn dẹp
+                </li>
+              </ul>
             </div>
-
-            <!-- Cột phải: Ảnh 1 -->
             <figure
-              class="flex w-full lg:w-[608px] lg:h-[455px] items-center justify-center p-[10px]"
+              class="flex w-full lg:w-[608px] items-center justify-center"
             >
               <img
                 src="./assets/img/features-1.png"
-                alt="Biểu đồ thống kê buồng phòng"
-                class="h-auto max-h-[435px] w-full max-w-[598px] object-contain"
+                alt="Biểu đồ buồng phòng"
+                class="w-full max-w-[598px]"
               />
             </figure>
-          </div>
-
-          <!-- HÀNG 2: Ảnh trái - Text phải (Đảo vị trí trên lg) -->
-          <div
-            class="flex w-full flex-col lg:flex-row lg:h-[454px] items-center justify-between gap-10 lg:gap-[64px]"
-          >
-            <!-- Cột trái: Ảnh 2 -->
-            <figure
-              class="flex w-full lg:w-[608px] lg:h-[454px] items-center justify-center p-[10px] order-2 lg:order-1"
-            >
-              <img
-                src="./assets/img/features-2.png"
-                alt="Bản đồ phân bổ nguồn khách và doanh thu"
-                class="h-auto max-h-[434px] w-full max-w-[598px] object-contain"
-              />
-            </figure>
-
-            <!-- Cột phải: Nội dung -->
-            <div
-              class="flex w-full lg:w-[608px] flex-col items-start gap-6 lg:gap-[32px] lg:h-[400px] order-1 lg:order-2"
-            >
-              <div
-                class="flex w-full lg:w-[608px] flex-col items-start gap-[16px]"
-              >
-                <h3
-                  class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold leading-[125%] tracking-[-0.01em] text-ink dark:text-ink-invert"
-                >
-                  Đồng hành tối ưu hóa tiềm năng kinh doanh
-                </h3>
-                <p
-                  class="font-body text-base sm:text-lg lg:text-[20px] font-normal leading-[150%] text-muted dark:text-muted-invert lg:h-[90px]"
-                >
-                  Mang đến hệ thống đối soát tài chính minh bạch, hỗ trợ tối đa
-                  việc gia tăng tỷ lệ lấp đầy phòng và quản lý chuỗi cơ sở dễ
-                  dàng.
-                </p>
-              </div>
-
-              <div class="flex w-full lg:w-[608px] flex-col items-start">
-                <div
-                  class="h-[1px] w-full lg:w-[608px] bg-line dark:bg-line-invert"
-                ></div>
-
-                <ul
-                  class="flex w-full lg:w-[608px] flex-col items-start gap-[16px] pt-[24px] lg:pt-[32px]"
-                >
-                  <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                    <svg
-                      class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                    <span
-                      class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                    >
-                      Báo cáo doanh thu & công suất phòng trực quan
-                    </span>
-                  </li>
-
-                  <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                    <svg
-                      class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                    <span
-                      class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                    >
-                      Phân quyền chi tiết cho quản lý, lễ tân và thu ngân
-                    </span>
-                  </li>
-
-                  <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                    <svg
-                      class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                    <span
-                      class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                    >
-                      Quy trình chuyển giao ca trực tự động, chống thất thoát
-                    </span>
-                  </li>
-
-                  <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                    <svg
-                      class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                    <span
-                      class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                    >
-                      Tự động hóa giá phòng theo ngày lễ & mùa cao điểm
-                    </span>
-                  </li>
-
-                  <li class="flex w-full lg:w-[608px] items-center gap-[8px]">
-                    <svg
-                      class="h-[20px] w-[20px] shrink-0 text-brand-600 dark:text-brand-100"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                    <span
-                      class="font-body text-sm sm:text-base lg:text-[16px] font-medium leading-[150%] text-ink dark:text-ink-invert"
-                    >
-                      Lưu trữ hồ sơ và lịch sử lưu trú của khách hàng
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 5: SOCIAL PROOF (#social-proof)                           -->
-      <!-- ================================================================= -->
-      <section
-        id="social-proof"
-        class="w-full bg-surface py-[96px] dark:bg-surface-dark"
-        aria-labelledby="social-proof-title"
-      >
-        <div
-          class="section-container flex flex-col lg:flex-row lg:h-[332px] items-center gap-12 lg:gap-[96px]"
-        >
-          <!-- Cột trái: Left content -->
-          <div class="flex w-full lg:w-[640px] flex-col items-start gap-[24px]">
-            <div
-              class="flex w-full lg:w-[640px] flex-col items-start gap-[12px]"
-            >
-              <span
-                class="font-body text-[18px] font-medium leading-[18px] text-brand-600 dark:text-brand-100"
-              >
-                Hiệu quả vượt trội
-              </span>
-
-              <div
-                class="flex w-full lg:w-[640px] flex-col items-start gap-[16px]"
-              >
-                <h2
-                  id="social-proof-title"
-                  class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold leading-[125%] tracking-[-0.01em] text-ink dark:text-ink-invert"
-                >
-                  Được tin cậy bởi hơn 1,200+ khách sạn & khu nghỉ dưỡng
-                </h2>
-                <p
-                  class="font-body text-base sm:text-lg lg:text-[20px] font-light leading-[150%] text-muted dark:text-muted-invert"
-                >
-                  Giải phóng thời gian vận hành lễ tân, giảm 99% rủi ro
-                  overbooking và nâng cao trải nghiệm khách lưu trú.
-                </p>
-              </div>
-            </div>
-
-            <div
-              class="flex w-full lg:w-[640px] flex-col items-start gap-[24px]"
-            >
-              <div
-                class="h-[1px] w-full lg:w-[640px] bg-line dark:bg-line-invert"
-              ></div>
-
-              <div
-                class="flex w-full lg:w-[640px] flex-col items-start gap-[16px]"
-              >
-                <a
-                  href="#features"
-                  class="flex items-center gap-[8px] font-body text-[16px] font-medium leading-[16px] text-brand-600 hover:text-brand-700 dark:text-brand-100 transition-colors"
-                >
-                  <span>Khám phá tính năng chi tiết</span>
-                  <svg
-                    class="h-[16px] w-[16px] shrink-0 text-brand-600 dark:text-brand-100"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
-                  </svg>
-                </a>
-
-                <a
-                  href="pricing.html"
-                  class="flex items-center gap-[8px] font-body text-[16px] font-medium leading-[16px] text-brand-600 hover:text-brand-700 dark:text-brand-100 transition-colors"
-                >
-                  <span>Xem các gói dịch vụ</span>
-                  <svg
-                    class="h-[16px] w-[16px] shrink-0 text-brand-600 dark:text-brand-100"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cột phải: Stats -->
-          <dl
-            class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full lg:w-[544px] lg:h-[332px]"
-          >
-            <!-- Stat 1 -->
-            <div class="card-box flex flex-col items-start gap-[16px] p-6">
-              <div
-                class="inline-flex h-[48px] w-[48px] items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-700/30 dark:text-brand-100"
-              >
-                <svg
-                  class="h-[28px] w-[28px]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                  />
-                </svg>
-              </div>
-              <div>
-                <dd
-                  class="font-display text-[24px] font-bold leading-[125%] text-ink dark:text-ink-invert"
-                >
-                  1,200+ Cơ sở
-                </dd>
-                <dt
-                  class="font-body text-[16px] font-light leading-[150%] text-muted dark:text-muted-invert mt-1"
-                >
-                  Khách sạn & Resort tin dùng vận hành hằng ngày.
-                </dt>
-              </div>
-            </div>
-
-            <!-- Stat 2 -->
-            <div class="card-box flex flex-col items-start gap-[16px] p-6">
-              <div
-                class="inline-flex h-[48px] w-[48px] items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-700/30 dark:text-brand-100"
-              >
-                <svg
-                  class="h-[28px] w-[28px]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <dd
-                  class="font-display text-[24px] font-bold leading-[125%] text-ink dark:text-ink-invert"
-                >
-                  450,000+ Khách
-                </dd>
-                <dt
-                  class="font-body text-[16px] font-light leading-[150%] text-muted dark:text-muted-invert mt-1"
-                >
-                  Lượt đặt phòng xử lý thành công mỗi tháng.
-                </dt>
-              </div>
-            </div>
-
-            <!-- Stat 3 -->
-            <div class="card-box flex flex-col items-start gap-[16px] p-6">
-              <div
-                class="inline-flex h-[48px] w-[48px] items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-700/30 dark:text-brand-100"
-              >
-                <svg
-                  class="h-[28px] w-[28px]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <dd
-                  class="font-display text-[24px] font-bold leading-[125%] text-ink dark:text-ink-invert"
-                >
-                  30 Giây Check-in
-                </dd>
-                <dt
-                  class="font-body text-[16px] font-light leading-[150%] text-muted dark:text-muted-invert mt-1"
-                >
-                  Thao tác nhận phòng siêu tốc tại quầy lễ tân.
-                </dt>
-              </div>
-            </div>
-
-            <!-- Stat 4 -->
-            <div class="card-box flex flex-col items-start gap-[16px] p-6">
-              <div
-                class="inline-flex h-[48px] w-[48px] items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-700/30 dark:text-brand-100"
-              >
-                <svg
-                  class="h-[28px] w-[28px]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <dd
-                  class="font-display text-[24px] font-bold leading-[125%] text-ink dark:text-ink-invert"
-                >
-                  99.9% Thời gian
-                </dd>
-                <dt
-                  class="font-body text-[16px] font-light leading-[150%] text-muted dark:text-muted-invert mt-1"
-                >
-                  Hạ tầng đám mây hoạt động an toàn tuyệt đối.
-                </dt>
-              </div>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- SECTION 6: TESTIMONIALS (#testimonials)                           -->
-      <!-- ================================================================= -->
+      <!-- SLIDER TESTIMONIALS (Tính năng Buổi 4 viết tay) -->
       <section
         id="testimonials"
-        class="w-full bg-surface-subtle py-[96px] dark:bg-surface-subtle-dark"
+        class="w-full bg-surface py-[96px] dark:bg-surface-dark"
         aria-labelledby="testimonials-title"
       >
         <div class="section-container flex flex-col items-center">
@@ -819,249 +392,264 @@
             Đánh giá từ khách hàng
           </h2>
 
-          <figure
-            class="flex w-full max-w-[1216px] flex-col items-center gap-[24px] text-center"
-          >
-            <svg
-              class="h-[36px] w-[48px] shrink-0 text-brand-600 opacity-60 dark:text-brand-100"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
+          <div class="relative w-full max-w-[896px] overflow-hidden">
+            <!-- Track Slider -->
+            <div
+              data-slider-track
+              class="flex transition-transform duration-500 ease-out"
             >
-              <path
-                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
-              />
-            </svg>
-
-            <blockquote
-              class="font-display text-lg sm:text-xl lg:text-[24px] font-semibold leading-[162.5%] text-ink dark:text-ink-invert max-w-[768px]"
-            >
-              "ResiStay đã thay đổi hoàn toàn cách chúng tôi vận hành khách sạn.
-              Quy trình check-in rút ngắn từ 10 phút xuống còn 30 giây, không
-              bao giờ còn tình trạng trùng phòng trên Agoda hay Booking."
-            </blockquote>
-
-            <figcaption class="flex items-center justify-center gap-[14px]">
-              <img
-                src="./assets/img/profile-picture-4.png"
-                alt="Chân dung Trần Nhật Nam"
-                class="h-[24px] w-[24px] rounded-full object-cover"
-              />
-
-              <div class="flex items-center gap-[12px] font-body">
-                <span
-                  class="text-[16px] font-semibold leading-[125%] text-ink dark:text-ink-invert"
-                  >Trần Nhật Nam</span
+              <!-- Slide 1 -->
+              <div data-slider-slide class="w-full shrink-0 px-4 text-center">
+                <blockquote
+                  class="font-display text-xl sm:text-2xl font-semibold text-ink dark:text-ink-invert"
                 >
-                <span
-                  class="text-[16px] font-semibold leading-[125%] text-ink dark:text-ink-invert"
-                  >/</span
-                >
-                <cite
-                  class="not-italic text-[14px] font-normal leading-[125%] text-muted dark:text-muted-invert"
-                  >Palm Boutique</cite
-                >
+                  "ResiStay đã thay đổi hoàn toàn cách chúng tôi vận hành khách
+                  sạn. Quy trình check-in rút ngắn từ 10 phút xuống còn 30 giây,
+                  không bao giờ còn tình trạng trùng phòng trên Agoda hay
+                  Booking."
+                </blockquote>
+                <figcaption class="mt-6 flex items-center justify-center gap-3">
+                  <img
+                    src="./assets/img/profile-picture-4.png"
+                    alt="Trần Nhật Nam"
+                    class="h-8 w-8 rounded-full object-cover"
+                  />
+                  <span class="font-semibold text-ink dark:text-ink-invert"
+                    >Trần Nhật Nam</span
+                  >
+                  <span class="text-muted dark:text-muted-invert"
+                    >/ Palm Boutique</span
+                  >
+                </figcaption>
               </div>
-            </figcaption>
-          </figure>
+
+              <!-- Slide 2 -->
+              <div data-slider-slide class="w-full shrink-0 px-4 text-center">
+                <blockquote
+                  class="font-display text-xl sm:text-2xl font-semibold text-ink dark:text-ink-invert"
+                >
+                  "Hệ thống phân quyền ca trực rất chặt chẽ, báo cáo doanh thu
+                  tự động đẩy về điện thoại mỗi tối giúp tôi hoàn toàn an tâm
+                  khi không có mặt trực tiếp tại cơ sở."
+                </blockquote>
+                <figcaption class="mt-6 flex items-center justify-center gap-3">
+                  <img
+                    src="./assets/img/profile-picture-4.png"
+                    alt="Lê Hoàng Yến"
+                    class="h-8 w-8 rounded-full object-cover"
+                  />
+                  <span class="font-semibold text-ink dark:text-ink-invert"
+                    >Lê Hoàng Yến</span
+                  >
+                  <span class="text-muted dark:text-muted-invert"
+                    >/ Sunset Beach Resort</span
+                  >
+                </figcaption>
+              </div>
+            </div>
+
+            <!-- Nút Prev / Next -->
+            <button
+              data-slider-prev
+              type="button"
+              aria-label="Đánh giá trước"
+              class="absolute left-0 top-1/2 -translate-y-1/2 rounded-full border border-line bg-surface p-2 text-muted hover:text-ink dark:border-line-invert dark:bg-surface-dark-alt dark:text-muted-invert cursor-pointer"
+            >
+              <svg
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </button>
+            <button
+              data-slider-next
+              type="button"
+              aria-label="Đánh giá tiếp theo"
+              class="absolute right-0 top-1/2 -translate-y-1/2 rounded-full border border-line bg-surface p-2 text-muted hover:text-ink dark:border-line-invert dark:bg-surface-dark-alt dark:text-muted-invert cursor-pointer"
+            >
+              <svg
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+
+            <!-- Dots Indicator tạo bằng JS -->
+            <div
+              data-slider-dots
+              class="mt-8 flex justify-center items-center gap-2"
+            ></div>
+          </div>
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 7: PRICING (#pricing)                                     -->
-      <!-- ================================================================= -->
+      <!-- SECTION PRICING & CÔNG TẮC GIÁ THÁNG/NĂM -->
       <section
         id="pricing"
-        class="w-full bg-surface py-[96px] dark:bg-surface-dark"
+        class="w-full bg-surface-subtle py-[96px] dark:bg-surface-subtle-dark"
         aria-labelledby="pricing-title"
       >
         <div class="section-container flex flex-col items-center gap-[48px]">
-          <div
-            class="flex w-full max-w-[1280px] flex-col items-center text-center gap-[16px]"
-          >
+          <div class="flex flex-col items-center text-center gap-4">
             <h2
               id="pricing-title"
-              class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold leading-[125%] tracking-[-0.01em] text-ink dark:text-ink-invert"
+              class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-ink dark:text-ink-invert"
             >
               Bảng giá linh hoạt theo quy mô phòng
             </h2>
-            <p
-              class="font-body text-base sm:text-lg lg:text-[20px] font-normal leading-[150%] text-muted dark:text-muted-invert max-w-[768px]"
-            >
-              Lựa chọn gói dịch vụ tối ưu nhất cho cơ sở lưu trú của bạn. Dễ
-              dàng nâng cấp hoặc hủy gói bất kỳ lúc nào.
-            </p>
+
+            <!-- Công tắc chuyển Tháng/Năm -->
+            <div class="flex items-center gap-3 mt-4">
+              <span class="font-body text-sm font-medium"
+                >Thanh toán theo tháng</span
+              >
+              <button
+                id="pricing-toggle"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                aria-label="Chuyển chế độ thanh toán theo năm để nhận ưu đãi 20%"
+                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-line transition-colors duration-200 ease-in-out focus:outline-none dark:bg-line-invert aria-checked:bg-brand-600"
+              >
+                <span
+                  class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0 dark:bg-ink-invert"
+                ></span>
+              </button>
+              <span class="font-body text-sm font-medium"
+                >Thanh toán theo năm
+                <span class="badge-tag ml-1">Tiết kiệm 20%</span></span
+              >
+            </div>
           </div>
 
+          <!-- 3 Thẻ giá -->
           <ul
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-[40px] w-full"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full"
           >
-            <!-- Thẻ 1 -->
-            <li class="card-box flex flex-col justify-between p-6 lg:p-[32px]">
+            <li class="card-box flex flex-col justify-between">
               <div>
-                <h3
-                  class="font-display text-[24px] font-semibold leading-[150%] text-ink dark:text-ink-invert text-center"
-                >
+                <h3 class="font-display text-[24px] font-semibold text-center">
                   Homestay / Mini
                 </h3>
                 <p
-                  class="font-body text-[18px] font-normal leading-[150%] text-muted dark:text-muted-invert text-center mt-[16px]"
+                  class="font-body text-sm text-muted dark:text-muted-invert text-center mt-2"
                 >
-                  Phù hợp cho homestay và khách sạn gia đình dưới 15 phòng.
+                  Dưới 15 phòng
                 </p>
-                <div
-                  class="flex justify-center items-baseline gap-[10px] my-[32px]"
-                >
+                <div class="flex justify-center items-baseline gap-1 my-6">
                   <span
-                    class="font-display text-[48px] font-extrabold leading-[48px] text-ink dark:text-ink-invert"
-                    >199k</span
+                    data-price
+                    data-monthly="199000"
+                    data-yearly="1910000"
+                    class="font-display text-4xl font-extrabold"
+                    >199.000 ₫</span
                   >
-                  <span
-                    class="font-body text-[18px] font-medium leading-[150%] text-muted dark:text-muted-invert"
+                  <span data-period class="text-muted dark:text-muted-invert"
                     >/tháng</span
                   >
                 </div>
-                <ul class="space-y-[16px] text-[16px]">
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Quản lý sơ đồ 15 phòng trống
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Check-in / Check-out siêu tốc
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Báo cáo thu chi cơ bản trong ngày
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Hỗ trợ kỹ thuật trực tuyến
-                  </li>
+                <ul class="space-y-3 text-sm">
+                  <li>✓ Quản lý sơ đồ 15 phòng trống</li>
+                  <li>✓ Check-in / Check-out siêu tốc</li>
+                  <li>✓ Báo cáo thu chi cơ bản trong ngày</li>
                 </ul>
               </div>
               <a
-                href="contact.html"
-                class="btn-outline w-full h-[41px] mt-[32px] text-[14px]"
+                href="pricing.html"
+                class="btn-outline w-full h-[41px] mt-6 text-sm"
                 >Bắt đầu dùng thử</a
               >
             </li>
 
-            <!-- Thẻ 2 (Nổi bật) -->
             <li
-              class="card-box relative flex flex-col justify-between p-6 lg:p-[32px] border-2 border-brand-600 dark:border-brand-600"
+              class="card-box relative flex flex-col justify-between border-2 border-brand-600 dark:border-brand-600"
             >
               <div>
                 <div class="text-center">
-                  <span class="badge-tag mb-[8px]">Phổ biến nhất</span>
-                  <h3
-                    class="font-display text-[24px] font-semibold leading-[150%] text-ink dark:text-ink-invert"
-                  >
+                  <span class="badge-tag mb-2">Phổ biến nhất</span>
+                  <h3 class="font-display text-[24px] font-semibold">
                     Khách sạn Vừa
                   </h3>
                 </div>
                 <p
-                  class="font-body text-[18px] font-normal leading-[150%] text-muted dark:text-muted-invert text-center mt-[16px]"
+                  class="font-body text-sm text-muted dark:text-muted-invert text-center mt-2"
                 >
-                  Lựa chọn tối ưu cho khách sạn từ 15 đến 50 phòng.
+                  Từ 15 đến 50 phòng
                 </p>
-                <div
-                  class="flex justify-center items-baseline gap-[10px] my-[32px]"
-                >
+                <div class="flex justify-center items-baseline gap-1 my-6">
                   <span
-                    class="font-display text-[48px] font-extrabold leading-[48px] text-ink dark:text-ink-invert"
-                    >499k</span
+                    data-price
+                    data-monthly="499000"
+                    data-yearly="4790000"
+                    class="font-display text-4xl font-extrabold"
+                    >499.000 ₫</span
                   >
-                  <span
-                    class="font-body text-[18px] font-medium leading-[150%] text-muted dark:text-muted-invert"
+                  <span data-period class="text-muted dark:text-muted-invert"
                     >/tháng</span
                   >
                 </div>
-                <ul class="space-y-[16px] text-[16px]">
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Quản lý không giới hạn phòng
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Đồng bộ 2 chiều OTA (Agoda, Booking)
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Phân quyền lễ tân, kế toán & buồng phòng
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Hỗ trợ kỹ thuật ưu tiên 24/7
-                  </li>
+                <ul class="space-y-3 text-sm">
+                  <li>✓ Quản lý không giới hạn phòng</li>
+                  <li>✓ Đồng bộ 2 chiều OTA (Agoda, Booking)</li>
+                  <li>✓ Phân quyền lễ tân, kế toán & buồng phòng</li>
                 </ul>
               </div>
               <a
-                href="contact.html"
-                class="btn-primary w-full h-[41px] mt-[32px] text-[14px]"
+                href="pricing.html"
+                class="btn-primary w-full h-[41px] mt-6 text-sm"
                 >Đăng ký ngay</a
               >
             </li>
 
-            <!-- Thẻ 3 -->
-            <li class="card-box flex flex-col justify-between p-6 lg:p-[32px]">
+            <li class="card-box flex flex-col justify-between">
               <div>
-                <h3
-                  class="font-display text-[24px] font-semibold leading-[150%] text-ink dark:text-ink-invert text-center"
-                >
+                <h3 class="font-display text-[24px] font-semibold text-center">
                   Chuỗi Resort
                 </h3>
                 <p
-                  class="font-body text-[18px] font-normal leading-[150%] text-muted dark:text-muted-invert text-center mt-[16px]"
+                  class="font-body text-sm text-muted dark:text-muted-invert text-center mt-2"
                 >
-                  Dành cho chuỗi khách sạn và resort cao cấp trên 50 phòng.
+                  Trên 50 phòng
                 </p>
-                <div
-                  class="flex justify-center items-baseline gap-[10px] my-[32px]"
-                >
+                <div class="flex justify-center items-baseline gap-1 my-6">
                   <span
-                    class="font-display text-[48px] font-extrabold leading-[48px] text-ink dark:text-ink-invert"
-                    >1.299k</span
+                    data-price
+                    data-monthly="1299000"
+                    data-yearly="12470000"
+                    class="font-display text-4xl font-extrabold"
+                    >1.299.000 ₫</span
                   >
-                  <span
-                    class="font-body text-[18px] font-medium leading-[150%] text-muted dark:text-muted-invert"
+                  <span data-period class="text-muted dark:text-muted-invert"
                     >/tháng</span
                   >
                 </div>
-                <ul class="space-y-[16px] text-[16px]">
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Tất cả tính năng gói Khách sạn Vừa
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Quản trị chuỗi nhiều chi nhánh tập trung
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Tích hợp khóa thẻ từ & máy in bill
-                  </li>
-                  <li
-                    class="flex items-center gap-[10px] text-ink dark:text-ink-invert"
-                  >
-                    ✓ Cam kết SLA hoạt động 99.99%
-                  </li>
+                <ul class="space-y-3 text-sm">
+                  <li>✓ Tất cả tính năng gói Khách sạn Vừa</li>
+                  <li>✓ Quản trị chuỗi nhiều chi nhánh tập trung</li>
+                  <li>✓ Tích hợp khóa thẻ từ & máy in bill</li>
                 </ul>
               </div>
               <a
-                href="contact.html"
-                class="btn-outline w-full h-[41px] mt-[32px] text-[14px]"
+                href="pricing.html"
+                class="btn-outline w-full h-[41px] mt-6 text-sm"
                 >Liên hệ tư vấn</a
               >
             </li>
@@ -1069,485 +657,168 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 8: FAQ (#faq)                                             -->
-      <!-- ================================================================= -->
+      <!-- FAQ SECTION (Accordion chuẩn ARIA) -->
       <section
         id="faq"
-        class="w-full bg-surface pb-[96px] dark:bg-surface-dark"
+        class="w-full bg-surface py-[96px] dark:bg-surface-dark"
         aria-labelledby="faq-title"
       >
         <div class="section-container flex flex-col items-center gap-[32px]">
-          <div
-            class="flex w-full max-w-[1280px] flex-col items-center text-center"
+          <h2
+            id="faq-title"
+            class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-ink dark:text-ink-invert"
           >
-            <h2
-              id="faq-title"
-              class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold leading-[125%] tracking-[-0.01em] text-ink dark:text-ink-invert"
-            >
-              Câu hỏi thường gặp
-            </h2>
-          </div>
+            Câu hỏi thường gặp
+          </h2>
 
           <div
-            class="flex w-full max-w-[695px] flex-col divide-y divide-line dark:divide-line-invert"
+            class="w-full max-w-[695px] divide-y divide-line dark:divide-line-invert"
           >
-            <div class="py-[24px]">
-              <div
-                class="flex justify-between items-center gap-4 cursor-pointer"
+            <!-- Mục 1 -->
+            <div class="py-6">
+              <button
+                type="button"
+                data-faq-trigger
+                class="flex w-full items-center justify-between text-left cursor-pointer"
+                aria-expanded="true"
+                aria-controls="faq-ans-1"
               >
-                <span
-                  class="font-body font-medium text-[18px] leading-[18px] text-ink dark:text-ink-invert"
+                <span class="font-body font-medium text-[18px]"
+                  >Phần mềm có tự động cập nhật phòng trống lên Agoda và Booking
+                  không?</span
                 >
-                  Phần mềm có tự động cập nhật phòng trống lên Agoda và Booking
-                  không?
-                </span>
                 <svg
-                  class="h-[16px] w-[16px] shrink-0 text-brand-600 dark:text-brand-100"
+                  data-faq-icon
+                  class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 dark:text-brand-100"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
-                  stroke-width="2"
+                  aria-hidden="true"
                 >
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    d="M5 15l7-7 7 7"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
                   />
                 </svg>
-              </div>
+              </button>
               <div
-                class="h-[1px] w-full bg-line dark:bg-line-invert my-[20px]"
-              ></div>
-              <div class="flex flex-col gap-[6px]">
-                <p
-                  class="font-body text-[16px] font-normal leading-[150%] text-muted dark:text-muted-invert"
-                >
-                  Có. ResiStay kết nối trực tiếp 2 chiều với các kênh OTA lớn
-                  (Booking.com, Agoda, Traveloka, Airbnb). Khi phát sinh đặt
-                  phòng hoặc check-out tại quầy, số lượng phòng trống được cập
-                  nhật tức thì.
-                </p>
-                <p
-                  class="font-body text-[16px] font-normal leading-[150%] text-muted dark:text-muted-invert"
-                >
-                  Hệ thống triệt tiêu 100% rủi ro overbooking vào các dịp lễ tết
-                  và mùa cao điểm.
-                </p>
+                id="faq-ans-1"
+                data-faq-content
+                class="mt-4 font-body text-base text-muted dark:text-muted-invert"
+              >
+                Có. ResiStay kết nối trực tiếp 2 chiều với các kênh OTA lớn
+                (Booking.com, Agoda, Traveloka, Airbnb). Khi phát sinh đặt phòng
+                hoặc check-out tại quầy, số lượng phòng trống được cập nhật tức
+                thì.
               </div>
             </div>
 
-            <div
-              class="py-[24px] flex justify-between items-center gap-4 cursor-pointer"
-            >
-              <span
-                class="font-body font-medium text-[18px] leading-[18px] text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert"
+            <!-- Mục 2 -->
+            <div class="py-6">
+              <button
+                type="button"
+                data-faq-trigger
+                class="flex w-full items-center justify-between text-left cursor-pointer"
+                aria-expanded="false"
+                aria-controls="faq-ans-2"
               >
-                Tôi có thể dùng thử miễn phí trước khi trả phí không?
-              </span>
-              <svg
-                class="h-[16px] w-[16px] shrink-0 text-muted"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
+                <span class="font-body font-medium text-[18px]"
+                  >Tôi có thể dùng thử miễn phí trước khi trả phí không?</span
+                >
+                <svg
+                  data-faq-icon
+                  class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 dark:text-brand-100"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <div
+                id="faq-ans-2"
+                data-faq-content
+                class="hidden mt-4 font-body text-base text-muted dark:text-muted-invert"
               >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </div>
-
-            <div
-              class="py-[24px] flex justify-between items-center gap-4 cursor-pointer"
-            >
-              <span
-                class="font-body font-medium text-[18px] leading-[18px] text-muted hover:text-ink dark:text-muted-invert dark:hover:text-ink-invert"
-              >
-                Khách sạn có được hỗ trợ cài đặt và hướng dẫn nhân viên không?
-              </span>
-              <svg
-                class="h-[16px] w-[16px] shrink-0 text-muted"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
+                Bạn được sử dụng thử hoàn toàn miễn phí trong 14 ngày không giới
+                hạn tính năng và không cần nhập thông tin thẻ ngân hàng.
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 9: CTA (#cta)                                             -->
-      <!-- ================================================================= -->
+      <!-- SECTION CTA -->
       <section
         id="cta"
         class="w-full bg-surface-subtle py-[96px] dark:bg-surface-subtle-dark"
         aria-labelledby="cta-title"
       >
-        <div class="section-container flex items-center justify-center">
-          <div
-            class="flex w-full max-w-[640px] flex-col items-center gap-[24px] text-center"
+        <div
+          class="section-container flex flex-col items-center gap-6 text-center"
+        >
+          <h2
+            id="cta-title"
+            class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold"
           >
-            <h2
-              id="cta-title"
-              class="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold leading-[125%] tracking-[-0.01em] text-ink dark:text-ink-invert"
-            >
-              Bắt đầu chuyển đổi số khách sạn ngay hôm nay
-            </h2>
-            <p
-              class="font-body text-base sm:text-lg lg:text-[20px] font-normal leading-[150%] text-muted dark:text-muted-invert"
-            >
-              Cài đặt nhanh chóng chỉ 10 phút, không cần thẻ ngân hàng.
-            </p>
-            <a
-              href="contact.html"
-              class="btn-primary h-[48px] w-[199px] px-[20px] py-[12px] text-[16px] leading-[150%]"
-            >
-              Dùng thử miễn phí
-            </a>
-          </div>
+            Bắt đầu chuyển đổi số khách sạn ngay hôm nay
+          </h2>
+          <p class="text-base sm:text-lg text-muted dark:text-muted-invert">
+            Cài đặt nhanh chóng chỉ 10 phút, không cần thẻ ngân hàng.
+          </p>
+          <a
+            href="contact.html"
+            class="btn-primary h-[48px] px-6 py-3 text-base"
+            >Dùng thử miễn phí</a
+          >
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- 10. FOOTER (#footer)                                              -->
-      <!-- ================================================================= -->
-      <footer
-        class="w-full bg-surface border-t border-line dark:border-line-invert dark:bg-surface-dark"
-        aria-label="Chân trang"
+      <!-- Nút Lên Đầu Trang -->
+      <button
+        id="to-top-btn"
+        type="button"
+        aria-label="Cuộn lên đầu trang"
+        class="hidden fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 focus:outline-none cursor-pointer"
       >
-        <div
-          class="section-container flex flex-col items-center py-[64px] gap-[64px]"
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
         >
-          <!-- 5 Cột Links Dàn Ngang -->
-          <div
-            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-[32px] w-full"
-          >
-            <nav
-              class="flex flex-col items-start gap-[16px]"
-              aria-labelledby="footer-features"
-            >
-              <h3
-                id="footer-features"
-                class="font-display text-[14px] font-semibold uppercase leading-[150%] text-ink dark:text-ink-invert"
-              >
-                Tính năng
-              </h3>
-              <ul
-                class="flex flex-col items-start gap-[16px] font-body text-[16px] leading-[150%] text-muted dark:text-muted-invert"
-              >
-                <li>
-                  <a
-                    href="#features"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Sơ đồ phòng</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#features"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Đồng bộ OTA</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#features"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Báo cáo doanh thu</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#features"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Quản lý buồng phòng</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#features"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Bàn giao ca trực</a
-                  >
-                </li>
-              </ul>
-            </nav>
-
-            <nav
-              class="flex flex-col items-start gap-[16px]"
-              aria-labelledby="footer-partners"
-            >
-              <h3
-                id="footer-partners"
-                class="font-display text-[14px] font-semibold uppercase leading-[150%] text-ink dark:text-ink-invert"
-              >
-                Đối tác liên kết
-              </h3>
-              <ul
-                class="flex flex-col items-start gap-[16px] font-body text-[16px] leading-[150%] text-muted dark:text-muted-invert"
-              >
-                <li>
-                  <a
-                    href="#brands"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Booking.com</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#brands"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Agoda Partner</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#brands"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Traveloka OTA</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#brands"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Airbnb Host</a
-                  >
-                </li>
-              </ul>
-            </nav>
-
-            <nav
-              class="flex flex-col items-start gap-[16px]"
-              aria-labelledby="footer-support"
-            >
-              <h3
-                id="footer-support"
-                class="font-display text-[14px] font-semibold uppercase leading-[150%] text-ink dark:text-ink-invert"
-              >
-                Hỗ trợ
-              </h3>
-              <ul
-                class="flex flex-col items-start gap-[16px] font-body text-[16px] leading-[150%] text-muted dark:text-muted-invert"
-              >
-                <li>
-                  <a
-                    href="#faq"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Trung tâm trợ giúp</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#faq"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Tài liệu API</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#faq"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Đào tạo nhân sự</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="pricing.html"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Liên hệ kỹ thuật</a
-                  >
-                </li>
-              </ul>
-            </nav>
-
-            <nav
-              class="flex flex-col items-start gap-[16px]"
-              aria-labelledby="footer-legal"
-            >
-              <h3
-                id="footer-legal"
-                class="font-display text-[14px] font-semibold uppercase leading-[150%] text-ink dark:text-ink-invert"
-              >
-                Pháp lý
-              </h3>
-              <ul
-                class="flex flex-col items-start gap-[16px] font-body text-[16px] leading-[150%] text-muted dark:text-muted-invert"
-              >
-                <li>
-                  <a
-                    href="#"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Chính sách bảo mật</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Điều khoản dịch vụ</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Bảo mật dữ liệu</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Thỏa thuận SLA</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Quy chế đối soát</a
-                  >
-                </li>
-              </ul>
-            </nav>
-
-            <nav
-              class="flex flex-col items-start gap-[16px]"
-              aria-labelledby="footer-company"
-            >
-              <h3
-                id="footer-company"
-                class="font-display text-[14px] font-semibold uppercase leading-[150%] text-ink dark:text-ink-invert"
-              >
-                Về ResiStay
-              </h3>
-              <ul
-                class="flex flex-col items-start gap-[16px] font-body text-[16px] leading-[150%] text-muted dark:text-muted-invert"
-              >
-                <li>
-                  <a
-                    href="#hero"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Giới thiệu công ty</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#testimonials"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Khách hàng tiêu biểu</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="hover:text-brand-600 dark:hover:text-brand-100"
-                    >Tuyển dụng</a
-                  >
-                </li>
-              </ul>
-            </nav>
-          </div>
-
-          <!-- Logo, Bản quyền & Mạng xã hội -->
-          <div class="flex flex-col items-center gap-[20px] text-center">
-            <a
-              href="index.html"
-              class="flex h-[36px] w-[155.76px] items-center justify-center gap-[12px]"
-              aria-label="ResiStay - Trang chủ"
-            >
-              <svg
-                class="h-[32.62px] w-[29.76px] shrink-0"
-                viewBox="0 0 40 40"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <rect width="40" height="40" rx="10" fill="#3A6F8F" />
-                <path d="M20 9L9 18H12V29H28V18H31L20 9Z" fill="#F47D24" />
-                <path d="M16 22H24V29H16V22Z" fill="#FFFFFF" />
-              </svg>
-              <span
-                class="font-display text-[24px] font-semibold leading-[150%] tracking-tight text-ink dark:text-ink-invert"
-              >
-                ResiStay
-              </span>
-            </a>
-
-            <p
-              class="font-body text-[16px] font-normal leading-[150%] text-muted dark:text-muted-invert"
-            >
-              © 2026 ResiStay. Bản quyền thuộc môn Thực hành Thiết kế Web.
-            </p>
-
-            <div
-              class="flex h-[24px] w-[156px] items-center justify-center gap-[20px] text-muted dark:text-muted-invert"
-            >
-              <a
-                href="#"
-                class="hover:text-ink dark:hover:text-ink-invert transition-colors"
-                aria-label="GitHub"
-              >
-                <svg
-                  class="h-[24px] w-[24px] shrink-0"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </a>
-              <a
-                href="#"
-                class="hover:text-ink dark:hover:text-ink-invert transition-colors"
-                aria-label="Twitter"
-              >
-                <svg
-                  class="h-[24px] w-[24px] shrink-0"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"
-                  />
-                </svg>
-              </a>
-              <a
-                href="#"
-                class="hover:text-ink dark:hover:text-ink-invert transition-colors"
-                aria-label="Facebook"
-              >
-                <svg
-                  class="h-[24px] w-[24px] shrink-0"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 10l7-7m0 0l7 7m-7-7v18"
+          />
+        </svg>
+      </button>
     </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="w-full bg-surface border-t border-line dark:border-line-invert dark:bg-surface-dark"
+      aria-label="Chân trang"
+    >
+      <div
+        class="section-container py-12 text-center text-sm text-muted dark:text-muted-invert"
+      >
+        © 2026 ResiStay. Bản quyền thuộc môn Thực hành Thiết kế Web.
+      </div>
+    </footer>
+
+    <!-- Module JavaScript chính -->
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>
