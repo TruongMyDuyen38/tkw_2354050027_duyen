@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResiStay - Liên hệ tư vấn</title>
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const isDark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", isDark);
+      })();
+    </script>
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body
+    class="bg-surface font-body text-ink dark:bg-surface-dark dark:text-ink-invert"
+  >
+    <div id="nav-sentinel" class="h-0 w-full"></div>
+    <header
+      class="border-b border-line bg-surface/95 dark:border-line-invert dark:bg-surface-dark/95"
+    >
+      <nav class="section-container flex h-20 items-center justify-between">
+        <a href="index.html" class="font-display text-2xl font-bold"
+          >ResiStay</a
+        >
+        <button
+          id="theme-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Chuyển chế độ sáng tối"
+          class="h-9 w-9 rounded-card border border-line dark:border-line-invert flex items-center justify-center"
+        >
+          🌓
+        </button>
+      </nav>
+    </header>
+
+    <main class="section-container py-12 max-w-2xl">
+      <h1 class="font-display text-3xl font-extrabold text-center mb-8">
+        Đăng Ký Tư Vấn & Dùng Thử Miễn Phí
+      </h1>
+
+      <form class="card-box space-y-5" novalidate>
+        <!-- Trường 1: Text -->
+        <div>
+          <label class="field-label" for="full-name"
+            >Họ và tên <span class="text-red-600">*</span></label
+          >
+          <input
+            class="field-input"
+            id="full-name"
+            name="fullName"
+            type="text"
+            required
+            placeholder="Nguyễn Văn A"
+            autocomplete="name"
+          />
+        </div>
+
+        <!-- Trường 2: Tel -->
+        <div>
+          <label class="field-label" for="dien-thoai"
+            >Số điện thoại <span class="text-red-600">*</span></label
+          >
+          <input
+            class="field-input"
+            id="dien-thoai"
+            name="dienThoai"
+            type="tel"
+            required
+            pattern="0[3|5|7|8|9][0-9]{8}"
+            autocomplete="tel"
+            inputmode="numeric"
+            placeholder="0901234567"
+            aria-describedby="tel-hint"
+          />
+          <p
+            id="tel-hint"
+            class="mt-1 text-xs text-muted dark:text-muted-invert"
+          >
+            Chúng tôi sẽ gọi trực tiếp hỗ trợ cài đặt, không gửi SMS quảng cáo.
+          </p>
+        </div>
+
+        <!-- Trường 3: Email -->
+        <div>
+          <label class="field-label" for="email"
+            >Địa chỉ Email <span class="text-red-600">*</span></label
+          >
+          <input
+            class="field-input"
+            id="email"
+            name="email"
+            type="email"
+            required
+            placeholder="name@hotel.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Trường 4: Select -->
+        <div>
+          <label class="field-label" for="hotel-scale"
+            >Quy mô cơ sở lưu trú</label
+          >
+          <select class="field-input" id="hotel-scale" name="hotelScale">
+            <option value="mini">Homestay / Dưới 15 phòng</option>
+            <option value="medium">Khách sạn vừa (15 - 50 phòng)</option>
+            <option value="large">Chuỗi Resort (Trên 50 phòng)</option>
+          </select>
+        </div>
+
+        <!-- Trường 5: Textarea -->
+        <div>
+          <label class="field-label" for="notes"
+            >Ghi chú nhu cầu đặc biệt</label
+          >
+          <textarea
+            class="field-input"
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="Ví dụ: Cần tích hợp khóa từ cơ sở Vũng Tàu..."
+          ></textarea>
+        </div>
+
+        <!-- Trường 6: Checkbox -->
+        <div class="flex items-start gap-2 pt-2">
+          <input
+            class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600 dark:border-line-invert mt-1"
+            id="terms"
+            name="terms"
+            type="checkbox"
+            required
+          />
+          <label class="text-sm text-muted dark:text-muted-invert" for="terms">
+            Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của
+            ResiStay.
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary w-full py-3 text-base mt-4">
+          Gửi thông tin đăng ký
+        </button>
+      </form>
+    </main>
+
+    <footer
+      class="border-t border-line py-8 text-center text-sm text-muted dark:border-line-invert dark:bg-surface-dark"
+    >
+      © 2026 ResiStay.
+    </footer>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
