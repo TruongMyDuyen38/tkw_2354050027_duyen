@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResiStay - Bảng giá chi tiết</title>
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const isDark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", isDark);
+      })();
+    </script>
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body
+    class="bg-surface font-body text-ink dark:bg-surface-dark dark:text-ink-invert"
+  >
+    <div id="nav-sentinel" class="h-0 w-full"></div>
+    <header
+      class="sticky top-0 z-40 w-full border-b border-line bg-surface/95 dark:border-line-invert dark:bg-surface-dark/95"
+    >
+      <nav class="section-container flex h-20 items-center justify-between">
+        <a
+          href="index.html"
+          class="font-display text-2xl font-bold text-ink dark:text-ink-invert"
+          >ResiStay</a
+        >
+        <div class="flex items-center gap-4">
+          <button
+            id="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Chuyển chế độ sáng tối"
+            class="h-9 w-9 rounded-card border border-line dark:border-line-invert flex items-center justify-center"
+          >
+            🌓
+          </button>
+          <a href="contact.html" class="btn-primary px-4 py-2 text-sm"
+            >Dùng thử ngay</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main class="section-container py-16">
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-center">
+        Bảng So Sánh Tính Năng Chi Tiết
+      </h1>
+
+      <!-- Dòng nhắc vuốt ngang chuẩn thiết kế cho mobile -->
+      <p
+        class="mt-4 text-center text-sm text-muted dark:text-muted-invert lg:hidden"
+      >
+        👉 Vuốt ngang để xem toàn bộ bảng so sánh tính năng
+      </p>
+
+      <div class="mt-8 table-responsive-wrapper">
+        <table
+          class="min-w-[720px] w-full border-collapse text-left font-body text-sm"
+        >
+          <thead>
+            <tr
+              class="border-b border-line dark:border-line-invert bg-surface-subtle dark:bg-surface-subtle-dark"
+            >
+              <th class="p-4 font-semibold">Tính năng</th>
+              <th class="p-4 font-semibold">Homestay / Mini</th>
+              <th class="p-4 font-semibold text-brand-600 dark:text-brand-100">
+                Khách sạn Vừa
+              </th>
+              <th class="p-4 font-semibold">Chuỗi Resort</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line dark:divide-line-invert">
+            <tr>
+              <td class="p-4 font-medium">Số lượng phòng tối đa</td>
+              <td class="p-4">15 phòng</td>
+              <td class="p-4 font-semibold text-brand-600 dark:text-brand-100">
+                Không giới hạn
+              </td>
+              <td class="p-4">Không giới hạn</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium">Đồng bộ 2 chiều OTA</td>
+              <td class="p-4">Không</td>
+              <td class="p-4 font-semibold text-brand-600 dark:text-brand-100">
+                Có (Agoda, Booking)
+              </td>
+              <td class="p-4">Tất cả kênh OTA</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium">Tích hợp thẻ từ & Bill</td>
+              <td class="p-4">Không</td>
+              <td class="p-4">Tùy chọn thêm</td>
+              <td class="p-4 font-semibold">Bao gồm sẵn</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer
+      class="border-t border-line py-8 text-center text-sm text-muted dark:border-line-invert dark:bg-surface-dark"
+    >
+      © 2026 ResiStay.
+    </footer>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

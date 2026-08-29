@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResiStay - Quản lý đặt phòng</title>
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const isDark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", isDark);
+      })();
+    </script>
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body
+    class="bg-surface font-body text-ink antialiased dark:bg-surface-dark dark:text-ink-invert"
+  >
+    <header
+      class="border-b border-line bg-surface/95 dark:border-line-invert dark:bg-surface-dark/95"
+    >
+      <nav class="section-container flex h-20 items-center justify-between">
+        <a href="index.html" class="font-display text-2xl font-bold"
+          >ResiStay</a
+        >
+        <div class="flex items-center gap-4">
+          <a
+            href="index.html"
+            class="text-sm font-medium text-muted hover:text-ink dark:text-muted-invert"
+            >Trang chủ</a
+          >
+          <button
+            id="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Đổi giao diện"
+            class="h-9 w-9 rounded-card border border-line dark:border-line-invert flex items-center justify-center cursor-pointer"
+          >
+            🌓
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="section-container py-10" id="records-app">
+      <div
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8"
+      >
+        <div>
+          <h1 class="font-display text-3xl font-extrabold">
+            Danh Sách Đơn Đặt Phòng
+          </h1>
+          <p class="text-sm text-muted dark:text-muted-invert mt-1">
+            Quản lý và theo dõi thông tin lưu trú theo thời gian thực.
+          </p>
+        </div>
+        <button
+          id="reset-data-btn"
+          type="button"
+          class="btn-outline px-3 py-2 text-xs"
+        >
+          Khôi phục dữ liệu mẫu
+        </button>
+      </div>
+
+      <!-- Toolbar: Tìm kiếm, Lọc & Sắp xếp -->
+      <div
+        class="card-box mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+      >
+        <div>
+          <label for="search-input" class="field-label"
+            >Tìm kiếm tên khách</label
+          >
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Nhập tên khách hàng..."
+            class="field-input"
+          />
+        </div>
+        <div>
+          <label for="category-filter" class="field-label">Loại phòng</label>
+          <select id="category-filter" class="field-input">
+            <option value="all">Tất cả loại phòng</option>
+            <option value="Phòng Deluxe">Phòng Deluxe</option>
+            <option value="Phòng Standard">Phòng Standard</option>
+            <option value="Phòng Suite">Phòng Suite</option>
+          </select>
+        </div>
+        <div>
+          <label for="status-filter" class="field-label">Trạng thái</label>
+          <select id="status-filter" class="field-input">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="da-chot">Đã chốt</option>
+            <option value="cho-xu-ly">Chờ xử lý</option>
+            <option value="da-huy">Đã hủy</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort-select" class="field-label">Sắp xếp theo</label>
+          <select id="sort-select" class="field-input">
+            <option value="date-desc">Ngày đặt (Mới nhất)</option>
+            <option value="date-asc">Ngày đặt (Cũ nhất)</option>
+            <option value="amount-desc">Tổng tiền (Cao → Thấp)</option>
+            <option value="amount-asc">Tổng tiền (Thấp → Cao)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Form thêm bản ghi mới -->
+      <form
+        id="add-record-form"
+        class="card-box mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end"
+        novalidate
+      >
+        <div>
+          <label for="new-trader" class="field-label"
+            >Tên khách hàng <span class="text-red-500">*</span></label
+          >
+          <input
+            id="new-trader"
+            name="trader"
+            type="text"
+            required
+            class="field-input"
+            placeholder="Tên khách"
+          />
+        </div>
+        <div>
+          <label for="new-category" class="field-label">Loại phòng</label>
+          <select id="new-category" name="category" class="field-input">
+            <option value="Phòng Deluxe">Phòng Deluxe</option>
+            <option value="Phòng Standard">Phòng Standard</option>
+            <option value="Phòng Suite">Phòng Suite</option>
+          </select>
+        </div>
+        <div>
+          <label for="new-amount" class="field-label"
+            >Tổng tiền (VNĐ) <span class="text-red-500">*</span></label
+          >
+          <input
+            id="new-amount"
+            name="amount"
+            type="number"
+            required
+            min="100000"
+            class="field-input"
+            placeholder="1000000"
+          />
+        </div>
+        <div>
+          <label for="new-date" class="field-label"
+            >Ngày đặt <span class="text-red-500">*</span></label
+          >
+          <input
+            id="new-date"
+            name="date"
+            type="date"
+            required
+            class="field-input"
+          />
+        </div>
+        <button type="submit" class="btn-primary h-[46px] w-full text-sm">
+          Thêm bản ghi
+        </button>
+      </form>
+
+      <!-- Khối Trạng thái Loading (Skeleton) -->
+      <div id="state-loading" class="space-y-3">
+        <div
+          class="h-12 w-full animate-pulse rounded bg-line dark:bg-line-invert"
+        ></div>
+        <div
+          class="h-12 w-full animate-pulse rounded bg-line dark:bg-line-invert"
+        ></div>
+        <div
+          class="h-12 w-full animate-pulse rounded bg-line dark:bg-line-invert"
+        ></div>
+      </div>
+
+      <!-- Khối Trạng thái Lỗi -->
+      <div
+        id="state-error"
+        class="hidden rounded-card border border-red-500/30 bg-red-50 p-6 text-center text-red-600 dark:bg-red-900/20 dark:text-red-400"
+        role="alert"
+      ></div>
+
+      <!-- Khối Trạng thái Rỗng -->
+      <div
+        id="state-empty"
+        class="hidden rounded-card border border-line bg-surface p-12 text-center text-muted dark:border-line-invert dark:bg-surface-dark-alt"
+      >
+        Không tìm thấy đơn đặt phòng nào phù hợp với bộ lọc.
+      </div>
+
+      <!-- Khối Bảng hiển thị Dữ liệu -->
+      <div id="state-data" class="hidden table-responsive-wrapper">
+        <table class="w-full text-left font-body text-sm">
+          <thead
+            class="bg-surface-subtle border-b border-line dark:bg-surface-subtle-dark dark:border-line-invert"
+          >
+            <tr>
+              <th class="p-4 font-semibold">Mã đơn</th>
+              <th class="p-4 font-semibold">Tên khách</th>
+              <th class="p-4 font-semibold">Loại phòng</th>
+              <th class="p-4 font-semibold">Trạng thái</th>
+              <th class="p-4 font-semibold">Tổng tiền</th>
+              <th class="p-4 font-semibold">Ngày nhận</th>
+              <th class="p-4 font-semibold text-center">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody
+            id="records-tbody"
+            class="divide-y divide-line dark:divide-line-invert"
+          ></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Template Dòng an toàn chống XSS -->
+    <template id="row-template">
+      <tr>
+        <td
+          class="p-4 font-mono font-medium text-xs text-muted dark:text-muted-invert"
+          data-cell="id"
+        ></td>
+        <td
+          class="p-4 font-semibold text-ink dark:text-ink-invert"
+          data-cell="trader"
+        ></td>
+        <td class="p-4" data-cell="category"></td>
+        <td class="p-4"><span class="badge-tag" data-cell="status"></span></td>
+        <td class="p-4 font-medium" data-cell="amount"></td>
+        <td class="p-4 text-muted dark:text-muted-invert" data-cell="date"></td>
+        <td class="p-4 text-center">
+          <button
+            type="button"
+            data-delete-btn
+            class="text-xs font-semibold text-red-600 hover:text-red-700 dark:text-red-400 cursor-pointer"
+          >
+            Xóa
+          </button>
+        </td>
+      </tr>
+    </template>
+
+    <footer
+      class="border-t border-line py-8 text-center text-sm text-muted dark:border-line-invert"
+    >
+      © 2026 ResiStay.
+    </footer>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
