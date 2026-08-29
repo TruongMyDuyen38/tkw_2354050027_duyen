@@ -1,0 +1,47 @@
+[
+  {
+    "id": "RS-101",
+    "trader": "Nguyễn Văn An",
+    "category": "Phòng Deluxe",
+    "status": "da-chot",
+    "weight": 2,
+    "amount": 1200000,
+    "date": "2026-08-25"
+  },
+  {
+    "id": "RS-102",
+    "trader": "Trần Thị Mai",
+    "category": "Phòng Standard",
+    "status": "cho-xu-ly",
+    "weight": 1,
+    "amount": 650000,
+    "date": "2026-08-26"
+  },
+  {
+    "id": "RS-103",
+    "trader": "Lê Hoàng Yến",
+    "category": "Phòng Suite",
+    "status": "da-chot",
+    "weight": 4,
+    "amount": 2800000,
+    "date": "2026-08-27"
+  },
+  {
+    "id": "RS-104",
+    "trader": "Phạm Quốc Bảo",
+    "category": "Phòng Deluxe",
+    "status": "da-huy",
+    "weight": 2,
+    "amount": 1200000,
+    "date": "2026-08-27"
+  },
+  {
+    "id": "RS-105",
+    "trader": "Võ Minh Khang",
+    "category": "Phòng Suite",
+    "status": "da-chot",
+    "weight": 3,
+    "amount": 3100000,
+    "date": "2026-08-28"
+  }
+]
